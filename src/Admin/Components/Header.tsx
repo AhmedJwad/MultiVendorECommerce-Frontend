@@ -22,8 +22,7 @@ type HeaderProps = {
     sidebarOpen?: boolean;
 };
 
-const Header = ({ onMenuClick, sidebarOpen = true }: HeaderProps) => {
-    // ====== [تعديل جديد 2] عرض السايدبار الحالي حسب حالة الطي ======
+const Header = ({ onMenuClick, sidebarOpen = true }: HeaderProps) => {    
     const currentDrawerWidth = sidebarOpen ? drawerWidth : collapsedWidth;
 
     return (

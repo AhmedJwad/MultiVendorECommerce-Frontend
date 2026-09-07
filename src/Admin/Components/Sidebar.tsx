@@ -58,8 +58,7 @@ const Sidebar = ({ open, onClose }: SidebarProps) => {
     const theme = useTheme();
     const isMobile = useMediaQuery(theme.breakpoints.down("md"));
     const collapsed = !isMobile && !open;
-
-    // ====== [تعديل جديد 1] أسلوب موحّد واحد يُطبَّق على أي زر بالقائمة، بنفس منطق تمركز الشعار بالضبط ======
+   
     const collapsedButtonSx = {
         minHeight: 48,
         justifyContent: collapsed ? "center" : "flex-start",
@@ -197,8 +196,7 @@ const Sidebar = ({ open, onClose }: SidebarProps) => {
                             ))}
                         </List>
                     </Collapse>
-
-                    {/* ====== [تعديل جديد 7] كل باقي عناصر القائمة تمر عبر نفس الدالة renderMenuButton ====== */}
+                
                     {menuItems.map((item) =>
                         renderMenuButton(item.icon, item.text, selected === item.text, () => {
                             setSelected(item.text);

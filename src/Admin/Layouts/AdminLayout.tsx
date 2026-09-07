@@ -10,8 +10,7 @@ const AdminLayout=()=> {
     const theme = useTheme();
     const isMobile = useMediaQuery(theme.breakpoints.down("md"));
     
-    const [open, setOpen] = useState<boolean>(!isMobile);   
-    const collapsed = !isMobile && !open;
+    const [open, setOpen] = useState<boolean>(!isMobile);     
     const handleToggleSidebar = () => setOpen((prev) => !prev);
     useEffect(() => {
     setOpen(!isMobile);
@@ -19,11 +18,9 @@ const AdminLayout=()=> {
     return (
         <Box sx={{ display: "flex" }}>           
             <Header onMenuClick={handleToggleSidebar} sidebarOpen={open} />
-
             <Sidebar open={open} onClose={() => setOpen(false)} />
 
-            <Box component="main" sx={{ flexGrow: 1, minWidth: 0, p: 3 }}>
-                {/* Toolbar فارغ بس يعمل مسافة تحت الـ AppBar الثابت */}
+            <Box component="main" sx={{ flexGrow: 1, minWidth: 0, p: 3 }}>               
                 <Toolbar />
                <Outlet/>
             </Box>
