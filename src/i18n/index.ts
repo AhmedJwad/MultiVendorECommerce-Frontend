@@ -1,0 +1,39 @@
+import i18n from 'i18next'
+import { initReactI18next } from 'react-i18next';
+import LanguageDetector from 'i18next-browser-languagedetector';
+
+import ar from './locales/ar/ar';
+import en from './locales/en/en';
+
+
+
+const resources = {
+  en: en(),
+  ar: ar()
+};
+
+i18n
+.use(LanguageDetector)
+.use(initReactI18next)
+.init({
+    resources,
+   // lng:localStorage.getItem('lang')|| 'en',
+    fallbackLng:'en',
+    interpolation: { escapeValue: false },
+    react: { useSuspense: false },
+})
+
+const setDocumentLangAndDir=(lng:string)=>{
+ const base=lng.startsWith('ar')?'ar':'en';
+ const dir=base==='ar' ? 'rtl':'ltr';
+ document.documentElement.lang=base;
+ document.documentElement.dir=dir;
+ document.body.dir=dir;
+};
+setDocumentLangAndDir(i18n.language ||  'en');
+i18n.on('languageChanged', (lng) => {
+  localStorage.setItem('lang', lng);
+  setDocumentLangAndDir(lng);
+});
+
+export default i18n;

@@ -5,6 +5,10 @@ import {
     Box,
     IconButton,
     InputBase,
+    ListItemIcon,
+    ListItemText,
+    Menu,
+    MenuItem,
     Toolbar,
     Typography,
 } from "@mui/material";
@@ -15,15 +19,32 @@ import NotificationsIcon from "@mui/icons-material/Notifications";
 import TranslateIcon from "@mui/icons-material/Translate";
 import FullscreenIcon from "@mui/icons-material/Fullscreen";
 import Brightness4Icon from "@mui/icons-material/Brightness4";
+import React, { useState } from "react";
+import CheckIcon from '@mui/icons-material/Check';
+import { useTranslation } from "react-i18next";
 const drawerWidth = 260;
 const collapsedWidth = 72;
 type HeaderProps = {
     onMenuClick?: () => void;
     sidebarOpen?: boolean;
 };
-
+const { t, i18n } = useTranslation();
 const Header = ({ onMenuClick, sidebarOpen = true }: HeaderProps) => {    
     const currentDrawerWidth = sidebarOpen ? drawerWidth : collapsedWidth;
+    //language
+    const currentLang = i18n.language?.startsWith("ar") ? "ar" : "en";
+    const [anchorEl, setAnchorEl]=useState<null | HTMLElement>(null);
+    const open =Boolean(anchorEl);
+    const[lang, setLang]=useState("en");
+    const handleOpen=(e:React.MouseEvent<HTMLElement>)=>{
+        setAnchorEl(e.currentTarget)
+    }
+    const handleClose=()=>setAnchorEl(null);
+    const handleSelect=(code:string)=>{
+       i18n.changeLanguage(code);
+        handleClose();
+    }
+
 
     return (
         <AppBar
@@ -35,8 +56,11 @@ const Header = ({ onMenuClick, sidebarOpen = true }: HeaderProps) => {
                 boxShadow: "none",
                 borderBottom: "1px solid #e5e7eb",               
                 width: { md: `calc(100% - ${currentDrawerWidth}px)` },
-                ml: { md: `${currentDrawerWidth}px` },
-                transition: (t) => t.transitions.create(["width", "margin"], { duration: t.transitions.duration.shortest }),
+                marginInlineStart: { md: `${currentDrawerWidth}px` },
+                transition: (t) =>
+                    t.transitions.create(["width", "margin"], {
+                        duration: t.transitions.duration.shortest,
+                    }),
             }}
         >
             <Toolbar sx={{ gap: 1.5 }}>              
@@ -76,9 +100,55 @@ const Header = ({ onMenuClick, sidebarOpen = true }: HeaderProps) => {
                     </Badge>
                 </IconButton>
 
-                <IconButton color="inherit">
+                 <IconButton
+                    color="inherit"
+                    onClick={handleOpen}
+                    aria-controls={open ? "language-menu" : undefined}
+                    aria-haspopup="true"
+                    aria-expanded={open ? "true" : undefined}
+                >
                     <TranslateIcon />
-                </IconButton>
+                </IconButton>               
+                <Menu
+                    id="language-menu"
+                    anchorEl={anchorEl}          
+                    open={open}                  
+                    onClose={handleClose}        
+                    transformOrigin={{ horizontal: "right", vertical: "top" }}
+                    anchorOrigin={{ horizontal: "right", vertical: "bottom" }}
+                    slotProps={{
+                        paper: {
+                            elevation: 4,
+                            sx: {
+                                mt: 1,
+                                minWidth: 180,
+                                borderRadius: 2,
+                                border: "1px solid #e5e7eb",
+                            },
+                        },
+                    }}
+                >
+                   <MenuItem
+                        selected={currentLang === "en"}
+                        onClick={() => handleSelect("en")}
+                        sx={{ py: 1.2 }}
+                    >
+                        <ListItemIcon sx={{ fontSize: 20, minWidth: 36 }}>🇬🇧</ListItemIcon>
+                        <ListItemText>English</ListItemText>
+                        {currentLang === "en" && <CheckIcon fontSize="small" color="primary" />}
+                    </MenuItem>
+                   
+                    <MenuItem
+                        selected={currentLang === "ar"}
+                        onClick={() => handleSelect("ar")}
+                        sx={{ py: 1.2 }}
+                    >
+                        <ListItemIcon sx={{ fontSize: 20, minWidth: 36 }}>🇮🇶</ListItemIcon>
+                        <ListItemText>العربية</ListItemText>
+                        {currentLang === "ar" && <CheckIcon fontSize="small" color="primary" />}
+                    </MenuItem>
+                </Menu>
+               
 
                 <IconButton color="inherit">
                     <FullscreenIcon />

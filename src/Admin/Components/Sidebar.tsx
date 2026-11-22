@@ -109,8 +109,7 @@ const Sidebar = ({ open, onClose }: SidebarProps) => {
     };
 
     const drawerContent = (
-        <>
-           
+        <>           
             <Toolbar sx={{ ...collapsedButtonSx, gap: 1.5, minHeight: "64px !important" }}>
                 <Box sx={collapsedIconSx}>
                     <Avatar sx={{ bgcolor: "#495057", width: 34, height: 34 }}>
