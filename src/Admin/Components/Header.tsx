@@ -28,14 +28,14 @@ type HeaderProps = {
     onMenuClick?: () => void;
     sidebarOpen?: boolean;
 };
-const { t, i18n } = useTranslation();
+
 const Header = ({ onMenuClick, sidebarOpen = true }: HeaderProps) => {    
-    const currentDrawerWidth = sidebarOpen ? drawerWidth : collapsedWidth;
+    const currentDrawerWidth = sidebarOpen ? drawerWidth : collapsedWidth;  
     //language
+    const { t, i18n } = useTranslation();
     const currentLang = i18n.language?.startsWith("ar") ? "ar" : "en";
     const [anchorEl, setAnchorEl]=useState<null | HTMLElement>(null);
-    const open =Boolean(anchorEl);
-    const[lang, setLang]=useState("en");
+    const open =Boolean(anchorEl);   
     const handleOpen=(e:React.MouseEvent<HTMLElement>)=>{
         setAnchorEl(e.currentTarget)
     }
@@ -68,7 +68,7 @@ const Header = ({ onMenuClick, sidebarOpen = true }: HeaderProps) => {
                     <MenuIcon />
                 </IconButton>              
                 <Typography variant="subtitle1" noWrap sx={{ display: { xs: "none", sm: "block" } }}>
-                    Multi-Vendor E-Commerce
+                   {t("appTitle")}
                 </Typography>
               
                 <Box
@@ -84,7 +84,7 @@ const Header = ({ onMenuClick, sidebarOpen = true }: HeaderProps) => {
                     }}
                 >
                     <SearchIcon fontSize="small" sx={{ color: "#9ca3af", mr: 1 }} />
-                    <InputBase placeholder="Search..." sx={{ fontSize: 14, width: "100%" }} />
+                    <InputBase placeholder={t("search")} sx={{ fontSize: 14, width: "100%" }} />
                 </Box>
 
                 <Box sx={{ flexGrow: 1 }} />

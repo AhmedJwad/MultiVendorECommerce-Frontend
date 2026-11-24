@@ -27,18 +27,18 @@ import SearchIcon from "@mui/icons-material/Search";
 import ExpandLessIcon from "@mui/icons-material/ExpandLess";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import DashboardCustomizeIcon from "@mui/icons-material/DashboardCustomize";
-
+import { useTranslation } from "react-i18next";
 type MenuItem = {
-    text: string;
+    key: string;
     icon: ReactNode;
 };
 const menuItems: MenuItem[] = [
-    { text: "Stores", icon: <StoreIcon /> },
-    { text: "Categories", icon: <CategoryIcon /> },
-    { text: "Products", icon: <InventoryIcon /> },
-    { text: "Orders", icon: <ShoppingCartIcon /> },
-    { text: "Users", icon: <PeopleIcon /> },
-    { text: "Settings", icon: <SettingsIcon /> },
+    { key: "Stores", icon: <StoreIcon /> },
+    { key: "Categories", icon: <CategoryIcon /> },
+    { key: "Products", icon: <InventoryIcon /> },
+    { key: "Orders", icon: <ShoppingCartIcon /> },
+    { key: "Users", icon: <PeopleIcon /> },
+    { key: "Settings", icon: <SettingsIcon /> },
 ];
 
 const dashboardSubItems: string[] = ["Dashboard v1", "Dashboard v2", "Dashboard v3"];
@@ -52,10 +52,11 @@ type SidebarProps = {
 };
 
 const Sidebar = ({ open, onClose }: SidebarProps) => {
+    const { t } = useTranslation();
     const [dashboardOpen, setDashboardOpen] = useState<boolean>(true);
     const [selected, setSelected] = useState<string>("Dashboard v1");
-
     const theme = useTheme();
+    const isRtl = theme.direction === "rtl";
     const isMobile = useMediaQuery(theme.breakpoints.down("md"));
     const collapsed = !isMobile && !open;
    
@@ -100,7 +101,7 @@ const Sidebar = ({ open, onClose }: SidebarProps) => {
         );
        
         return collapsed ? (
-            <Tooltip key={text} title={text} placement="right">
+            <Tooltip key={text} title={text} placement={isRtl ? "left" : "right"}>
                 {button}
             </Tooltip>
         ) : (
@@ -139,7 +140,7 @@ const Sidebar = ({ open, onClose }: SidebarProps) => {
                     >
                         <SearchIcon fontSize="small" sx={{ color: "#8a94a6", mr: 1 }} />
                         <InputBase
-                            placeholder="Filter menu..."
+                            placeholder={t("filterMenu")}
                             sx={{ color: "#fff", fontSize: 14, width: "100%" }}
                         />
                     </Box>
@@ -149,7 +150,7 @@ const Sidebar = ({ open, onClose }: SidebarProps) => {
             <Box sx={{ overflow: "auto" }}>
                 <List component="nav" disablePadding>                 
                     {collapsed ? (
-                        <Tooltip title="Dashboard" placement="right">
+                        <Tooltip title="Dashboard" placement={isRtl ? "left" : "right"}>
                             <ListItemButton sx={collapsedButtonSx}>
                                 <ListItemIcon sx={collapsedIconSx}>
                                     <DashboardIcon />
@@ -164,19 +165,19 @@ const Sidebar = ({ open, onClose }: SidebarProps) => {
                             <ListItemIcon sx={collapsedIconSx}>
                                 <DashboardIcon />
                             </ListItemIcon>
-                            <ListItemText primary="Dashboard" />
+                            <ListItemText primary={t("dashboard")} />
                             {dashboardOpen ? <ExpandLessIcon /> : <ExpandMoreIcon />}
                         </ListItemButton>
                     )}
 
                     <Collapse in={dashboardOpen && !collapsed} timeout="auto" unmountOnExit>
                         <List component="div" disablePadding>
-                            {dashboardSubItems.map((label) => (
+                            {dashboardSubItems.map((key) => (
                                 <ListItemButton
-                                    key={label}
-                                    selected={selected === label}
+                                    key={key}
+                                    selected={selected === key}
                                     onClick={() => {
-                                        setSelected(label);
+                                        setSelected(key);
                                         if (isMobile) onClose();
                                     }}
                                     sx={{
@@ -190,15 +191,15 @@ const Sidebar = ({ open, onClose }: SidebarProps) => {
                                         },
                                     }}
                                 >
-                                    <ListItemText primary={label} />
+                                    <ListItemText primary={t(key)} />
                                 </ListItemButton>
                             ))}
                         </List>
                     </Collapse>
                 
                     {menuItems.map((item) =>
-                        renderMenuButton(item.icon, item.text, selected === item.text, () => {
-                            setSelected(item.text);
+                        renderMenuButton(item.icon, item.key, selected === item.key, () => {
+                            setSelected(item.key);
                             if (isMobile) onClose();
                         })
                     )}
@@ -208,7 +209,7 @@ const Sidebar = ({ open, onClose }: SidebarProps) => {
     );
 
     return (
-        <Drawer
+        <Drawer            
             variant={isMobile ? "temporary" : "permanent"}
             open={isMobile ? open : true}
             onClose={onClose}
