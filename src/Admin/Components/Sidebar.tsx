@@ -28,17 +28,19 @@ import ExpandLessIcon from "@mui/icons-material/ExpandLess";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import DashboardCustomizeIcon from "@mui/icons-material/DashboardCustomize";
 import { useTranslation } from "react-i18next";
+import { useLocation, useNavigate } from "react-router-dom";
 type MenuItem = {
     key: string;
     icon: ReactNode;
+    path: string;
 };
 const menuItems: MenuItem[] = [
-    { key: "Stores", icon: <StoreIcon /> },
-    { key: "Categories", icon: <CategoryIcon /> },
-    { key: "Products", icon: <InventoryIcon /> },
-    { key: "Orders", icon: <ShoppingCartIcon /> },
-    { key: "Users", icon: <PeopleIcon /> },
-    { key: "Settings", icon: <SettingsIcon /> },
+    { key: "Stores", icon: <StoreIcon />, path: "stores" },
+    { key: "Categories", icon: <CategoryIcon />, path: "/categories" },
+    { key: "Products", icon: <InventoryIcon />, path: "/products" },
+    { key: "Orders", icon: <ShoppingCartIcon />, path: "/orders" },
+    { key: "Users", icon: <PeopleIcon />, path: "/users" },
+    { key: "Settings", icon: <SettingsIcon />, path: "/settings" },
 ];
 
 const dashboardSubItems: string[] = ["Dashboard v1", "Dashboard v2", "Dashboard v3"];
@@ -52,6 +54,8 @@ type SidebarProps = {
 };
 
 const Sidebar = ({ open, onClose }: SidebarProps) => {
+    const navigate = useNavigate();
+    const { pathname } = useLocation();
     const { t } = useTranslation();
     const [dashboardOpen, setDashboardOpen] = useState<boolean>(true);
     const [selected, setSelected] = useState<string>("Dashboard v1");
@@ -197,12 +201,17 @@ const Sidebar = ({ open, onClose }: SidebarProps) => {
                         </List>
                     </Collapse>
                 
-                    {menuItems.map((item) =>
-                        renderMenuButton(item.icon, item.key, selected === item.key, () => {
-                            setSelected(item.key);
-                            if (isMobile) onClose();
-                        })
-                    )}
+                   {menuItems.map((item) =>
+                            renderMenuButton(
+                                item.icon,
+                                t(item.key),                          
+                                pathname.startsWith(item.path),       
+                                () => {
+                                    navigate(item.path);
+                                    if (isMobile) onClose();
+                                }
+                            )
+                        )}
                 </List>
             </Box>
         </>
